@@ -236,16 +236,39 @@
   }
 
   /* ---------- timeline ---------- */
-  .timeline{max-width:640px;margin:0 auto;position:relative;padding-left:1.6rem;}
-  .timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line);}
-  .t-item{position:relative;padding:0 0 2.2rem 1.6rem;}
-  .t-item:last-child{padding-bottom:0;}
-  .t-item::before{
-    content:"";position:absolute;left:-.5rem;top:.35rem;width:9px;height:9px;border-radius:50%;
-    background:var(--berry); border:2px solid var(--cream);
+  .timeline{max-width:640px;margin:0 auto;}
+  .timeline-grid{
+    display:grid;
+    grid-template-columns:1fr 22px 1fr;
+    column-gap:.9rem;
+    row-gap:0;
   }
-  .t-time{font-family:var(--f-display);font-style:italic;color:var(--sage-deep);font-size:1.05rem;}
-  .t-activity{margin-top:.25rem;color:var(--ink);font-size:.98rem;}
+  .t-row{display:contents;}
+  .t-time{
+    font-family:var(--f-display);font-style:italic;color:var(--sage-deep);
+    font-size:clamp(.85rem,3vw,1.05rem);
+    text-align:right; padding-bottom:2.1rem; padding-top:.1rem;
+  }
+  .t-marker{
+    position:relative; align-self:stretch; padding-bottom:2.1rem;
+  }
+  .t-marker::before{
+    content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;
+    background:var(--line); transform:translateX(-50%);
+  }
+  .t-dot{
+    position:absolute; left:50%; top:.4rem; transform:translateX(-50%);
+    width:10px;height:10px;border-radius:50%;
+    background:var(--berry); border:2px solid var(--cream); z-index:1;
+  }
+  .t-activity{
+    color:var(--ink);font-size:clamp(.86rem,2.6vw,.98rem);
+    padding-bottom:2.1rem; padding-top:.1rem;
+  }
+  .t-row.last .t-time,
+  .t-row.last .t-marker,
+  .t-row.last .t-activity{padding-bottom:0;}
+  .t-row.last .t-marker::before{bottom:auto;height:.9rem;}
 
   /* ---------- entourage tabs ---------- */
   .tabs-nav{
@@ -284,16 +307,11 @@
     text-transform:uppercase;color:var(--ink-soft);margin-bottom:.4rem;}
 
   /* ---------- attire ---------- */
-  .attire-grid{display:grid;gap:1.2rem;grid-template-columns:1fr;}
-  @media(min-width:760px){ .attire-grid{grid-template-columns:repeat(3,1fr);} }
-  .attire-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:20px; padding:1.8rem;
+  .attire-image{max-width:520px;margin:0 auto;}
+  .attire-image img{
+    width:100%; border-radius:20px; border:1px solid var(--line);
+    display:block;
   }
-  .attire-card h4{font-style:italic;font-size:1.25rem;margin-bottom:1rem;}
-  .attire-row{display:flex;justify-content:space-between;gap:.6rem;font-size:.88rem;padding:.55rem 0;border-top:1px solid var(--line);}
-  .attire-row:first-of-type{border-top:none;}
-  .attire-row .who{color:var(--ink-soft);}
-  .attire-row .what{font-weight:500;text-align:right;}
   .palette-strip{display:flex;gap:.55rem;margin:2.2rem 0 1rem;justify-content:center;flex-wrap:wrap;}
   .swatch{width:44px;height:44px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 0 0 1px var(--line);}
   .attire-note{
@@ -499,15 +517,17 @@
     </div>
 
     <div class="timeline reveal">
-      <div class="t-item"><div class="t-time">9:30 AM</div><div class="t-activity">Entourage Procession</div></div>
-      <div class="t-item"><div class="t-time">10:00 AM</div><div class="t-activity">Wedding Ceremony · Holy Eucharist &amp; Exchange of Vows</div></div>
-      <div class="t-item"><div class="t-time">11:00 AM</div><div class="t-activity">Wedding Portraits</div></div>
-      <div class="t-item"><div class="t-time">12:00 PM</div><div class="t-activity">Cocktails &amp; Pica-Pica · Reception Entrance &amp; Program</div></div>
-      <div class="t-item"><div class="t-time">12:30 PM</div><div class="t-activity">First Dance &amp; Parent Dances</div></div>
-      <div class="t-item"><div class="t-time">1:00 PM</div><div class="t-activity">Lunch &amp; Open Dancing</div></div>
-      <div class="t-item"><div class="t-time">2:00 PM</div><div class="t-activity">Words of Advice &amp; Toasts</div></div>
-      <div class="t-item"><div class="t-time">3:00 PM</div><div class="t-activity">Program Continues · Cocktails &amp; Chill</div></div>
-      <div class="t-item"><div class="t-time">4:00 PM</div><div class="t-activity">End of Program</div></div>
+      <div class="timeline-grid">
+        <div class="t-row"><div class="t-time">9:30 AM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Entourage Procession</div></div>
+        <div class="t-row"><div class="t-time">10:00 AM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Wedding Ceremony · Holy Eucharist &amp; Exchange of Vows</div></div>
+        <div class="t-row"><div class="t-time">11:00 AM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Wedding Portraits</div></div>
+        <div class="t-row"><div class="t-time">12:00 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Cocktails &amp; Pica-Pica · Reception Entrance &amp; Program</div></div>
+        <div class="t-row"><div class="t-time">12:30 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">First Dance &amp; Parent Dances</div></div>
+        <div class="t-row"><div class="t-time">1:00 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Lunch &amp; Open Dancing</div></div>
+        <div class="t-row"><div class="t-time">2:00 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Words of Advice &amp; Toasts</div></div>
+        <div class="t-row"><div class="t-time">3:00 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">Program Continues · Cocktails &amp; Chill</div></div>
+        <div class="t-row last"><div class="t-time">4:00 PM</div><div class="t-marker"><span class="t-dot"></span></div><div class="t-activity">End of Program</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -641,38 +661,22 @@
 <section id="attire">
   <div class="wrap">
     <div class="section-kicker reveal">
-      <span class="eyebrow">Dress the part</span>
-      <h2 class="section-title">Wedding attire guide</h2>
-      <p>A spring wildflower palette to bloom alongside us — a sample is below, with a final palette to follow.</p>
+      <span class="eyebrow">ATTIRE GUIDE</span>
+      <h2 class="section-title">Mixed Pastel Formal</h2>
+      <p>Please come in your casual or formal attire. We encourage you to dress according to our PASTEL MOTIF.</p>
     </div>
 
     <div class="palette-strip reveal">
-      <span class="swatch" style="background:#C2577C"></span>
-      <span class="swatch" style="background:#9C87B8"></span>
-      <span class="swatch" style="background:#D2A23F"></span>
-      <span class="swatch" style="background:#7C8B6A"></span>
-      <span class="swatch" style="background:#EADFC4"></span>
-      <span class="swatch" style="background:#A9C6D8"></span>
+      <span class="swatch" style="background:#D6CCF1"></span>
+      <span class="swatch" style="background:#B2D3F4"></span>
+      <span class="swatch" style="background:#F7C5C6"></span>
+      <span class="swatch" style="background:#F8D38C"></span>
+      <span class="swatch" style="background:#C2D7AC"></span>
+      <span class="swatch" style="background:#FAE991"></span>
     </div>
 
-    <div class="attire-grid reveal">
-      <div class="attire-card">
-        <h4>Guests</h4>
-        <div class="attire-row"><span class="who">Ladies</span><span class="what">Spring-inspired colors</span></div>
-        <div class="attire-row"><span class="who">Gentlemen</span><span class="what">Neutral or beige</span></div>
-      </div>
-      <div class="attire-card">
-        <h4>Principal Sponsors</h4>
-        <div class="attire-row"><span class="who">Godmothers</span><span class="what">Spring-inspired colors</span></div>
-        <div class="attire-row"><span class="who">Godfathers</span><span class="what">Neutral or beige</span></div>
-      </div>
-      <div class="attire-card">
-        <h4>Secondary Sponsors</h4>
-        <div class="attire-row"><span class="who">Maid of Honor</span><span class="what">Pastel spring color</span></div>
-        <div class="attire-row"><span class="who">Bridesmaids</span><span class="what">Pastel spring color</span></div>
-        <div class="attire-row"><span class="who">Best Man</span><span class="what">Suit</span></div>
-        <div class="attire-row"><span class="who">Groomsmen</span><span class="what">Suit</span></div>
-      </div>
+    <div class="attire-image reveal">
+      <img src="https://ik.imagekit.io/jcsquo5nq/RSVP%20ASSETS/guest%20attire%20yuri%20crishel.png" alt="Guest attire guide — Yuri &amp; Crishel">
     </div>
 
     <p class="attire-note reveal">Please avoid wearing white, ivory, or any color closely resembling the bride's gown. This palette applies to all guests and entourage members.</p>
