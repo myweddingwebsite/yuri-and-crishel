@@ -74,22 +74,7 @@
 
   section{position:relative;padding:5.5rem 0;}
 
-  /* ---------- ambient petals ---------- */
-  #petals{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
-  .petal{
-    position:absolute; top:-5%;
-    width:14px;height:14px;
-    opacity:.55;
-    background:radial-gradient(circle at 30% 30%, var(--berry), transparent 70%);
-    border-radius:60% 40% 60% 40%/40% 60% 40% 60%;
-    animation:fall linear infinite;
-  }
-  @keyframes fall{
-    0%{transform:translateY(-10vh) translateX(0) rotate(0deg);}
-    100%{transform:translateY(110vh) translateX(var(--drift,40px)) rotate(340deg);}
-  }
   @media (prefers-reduced-motion:reduce){
-    .petal{display:none;}
     html{scroll-behavior:auto;}
   }
 
@@ -425,8 +410,6 @@
 </style>
 </head>
 <body>
-
-<div id="petals"></div>
 
 <header class="nav">
   <div class="nav-inner">
@@ -876,27 +859,6 @@
       setTimeout(() => e.target.textContent = 'Copy hashtag', 1600);
     });
   });
-
-  // ---------- ambient petals ----------
-  const petalField = document.getElementById('petals');
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!prefersReduced){
-    const count = window.innerWidth < 700 ? 10 : 18;
-    for(let i=0;i<count;i++){
-      const p = document.createElement('div');
-      p.className = 'petal';
-      const size = 8 + Math.random()*10;
-      p.style.width = size+'px';
-      p.style.height = size+'px';
-      p.style.left = Math.random()*100+'vw';
-      p.style.setProperty('--drift', (Math.random()*80-40)+'px');
-      p.style.animationDuration = (14 + Math.random()*12)+'s';
-      p.style.animationDelay = (Math.random()*-20)+'s';
-      const hue = Math.random() > 0.5 ? 'var(--berry)' : (Math.random() > 0.5 ? 'var(--lavender)' : 'var(--honey)');
-      p.style.background = `radial-gradient(circle at 30% 30%, ${hue}, transparent 70%)`;
-      petalField.appendChild(p);
-    }
-  }
 </script>
 </body>
 </html>
