@@ -89,34 +89,20 @@
     border-bottom:1px solid var(--line);
   }
   .nav-inner{
-    max-width:var(--container); margin:0 auto; padding:0 var(--pad);
-    display:grid; grid-template-columns:1fr auto 1fr; align-items:center;
+    max-width:var(--container); margin:0 auto;
+    display:flex; align-items:center; justify-content:center;
     height:64px;
   }
-  .brand{font-family:var(--f-display);font-style:italic;font-size:1.25rem;color:var(--sage-deep);letter-spacing:.02em;justify-self:start;}
-  .nav-links{display:none;gap:1.8rem;font-size:.85rem;letter-spacing:.03em;text-transform:uppercase;justify-self:center;}
-  .nav-links a{text-decoration:none;color:var(--ink);opacity:.75;transition:opacity .2s,color .2s;}
+  .nav-links{
+    display:flex; gap:1.3rem; font-size:.72rem; letter-spacing:.03em; text-transform:uppercase;
+    overflow-x:auto; -webkit-overflow-scrolling:touch; scrollbar-width:none;
+    white-space:nowrap; max-width:100%; padding:0 var(--pad);
+  }
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{text-decoration:none;color:var(--ink);opacity:.75;transition:opacity .2s,color .2s;flex:0 0 auto;}
   .nav-links a:hover{opacity:1;color:var(--berry-deep);}
-  .nav-toggle{
-    display:flex;flex-direction:column;gap:5px;background:none;border:none;padding:8px;justify-self:end;
-  }
-  .nav-toggle span{width:22px;height:2px;background:var(--ink);display:block;transition:.25s;}
-  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
-  .nav-toggle.open span:nth-child(2){opacity:0;}
-  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
-  .mobile-menu{
-    position:fixed; inset:64px 0 0 0; background:var(--cream); z-index:49;
-    transform:translateX(100%); transition:transform .35s ease; padding:2.5rem var(--pad);
-    display:flex; flex-direction:column; gap:1.6rem;
-  }
-  .mobile-menu.open{transform:translateX(0);}
-  .mobile-menu a{
-    font-family:var(--f-display); font-size:1.6rem; font-style:italic; color:var(--ink);
-    text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:1rem;
-  }
   @media(min-width:900px){
-    .nav-links{display:flex;}
-    .nav-toggle{display:none;}
+    .nav-links{gap:1.8rem;font-size:.85rem;overflow-x:visible;padding:0;}
   }
 
   /* ---------- hero ---------- */
@@ -459,29 +445,18 @@
 
 <header class="nav">
   <div class="nav-inner">
-    <div class="brand">Y &amp; C</div>
     <nav class="nav-links">
       <a href="#details">Details</a>
       <a href="#timeline">Program</a>
       <a href="#entourage">Entourage</a>
       <a href="#attire">Attire</a>
+      <a href="#gift">Gift</a>
+      <a href="#gallery">Gallery</a>
       <a href="#rsvp">RSVP</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-
-<div class="mobile-menu" id="mobileMenu">
-  <a href="#details">Details</a>
-  <a href="#timeline">Program</a>
-  <a href="#entourage">Entourage</a>
-  <a href="#attire">Attire Guide</a>
-  <a href="#gift">Gift Guide</a>
-  <a href="#gallery">Gallery</a>
-  <a href="#rsvp">RSVP</a>
-  <a href="#faq">FAQ</a>
-</div>
 
 <!-- ================= HERO ================= -->
 <section class="hero">
@@ -845,18 +820,6 @@
 </div>
 
 <script>
-  // ---------- mobile nav ----------
-  const navToggle = document.getElementById('navToggle');
-  const mobileMenu = document.getElementById('mobileMenu');
-  navToggle.addEventListener('click', () => {
-    navToggle.classList.toggle('open');
-    mobileMenu.classList.toggle('open');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    navToggle.classList.remove('open');
-    mobileMenu.classList.remove('open');
-  }));
-
   // ---------- countdown ----------
   const target = new Date('2026-12-03T09:00:00+08:00').getTime();
   function tickCountdown(){
